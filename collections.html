@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections | MR.K Royal Silks - Pure Kanchipuram Pattu Sarees</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Embedded Custom CSS -->
+    <style>
+        :root {
+            --maroon: #5c0a1e;
+            --dark-maroon: #3b0411;
+            --gold: #d4af37;
+            --cream: #fdf8f2;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #2b2b2b;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .brand-text {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .text-gold { color: var(--gold); }
+        .text-maroon { color: var(--maroon); }
+        .bg-maroon { background-color: var(--maroon); }
+        .bg-light-cream { background-color: var(--cream); }
+
+        /* Top Announcement Bar */
+        .top-bar {
+            background-color: var(--dark-maroon);
+            color: #fff;
+            font-size: 0.85rem;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background: rgba(92, 10, 30, 0.96);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-custom .brand-text {
+            color: var(--gold);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .navbar-custom .nav-link {
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active {
+            color: var(--gold);
+        }
+
+        /* Hero Banner */
+        .about-hero {
+            min-height: 40vh;
+            background: linear-gradient(rgba(59, 4, 17, 0.78), rgba(59, 4, 17, 0.85)),
+                        url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+        }
+
+        /* Filter Buttons */
+        .btn-maroon {
+            background-color: var(--maroon);
+            color: #fff;
+            border: 1px solid var(--maroon);
+        }
+
+        .btn-outline-maroon {
+            color: var(--maroon);
+            border: 1px solid var(--maroon);
+            background-color: transparent;
+        }
+
+        .btn-outline-maroon:hover,
+        .btn-maroon:hover {
+            background-color: var(--maroon);
+            color: var(--gold);
+        }
+
+        /* Saree Cards & Hover Effects */
+        .card-saree {
+            border-radius: 14px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-saree:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(92, 10, 30, 0.14) !important;
+        }
+
+        .saree-img-wrapper {
+            height: 280px;
+            overflow: hidden;
+        }
+
+        .saree-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card-saree:hover .saree-img-wrapper img {
+            transform: scale(1.08);
+        }
+
+        /* Quick View Button */
+        .quick-view-btn {
+            position: absolute;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            opacity: 0;
+            transition: 0.3s ease;
+            font-weight: 600;
+            border-radius: 50px;
+            padding: 6px 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            white-space: nowrap;
+        }
+
+        .card-saree:hover .quick-view-btn {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Wishlist Heart Button */
+        .wishlist-toggle-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+            z-index: 2;
+        }
+
+        .wishlist-toggle-btn:hover {
+            transform: scale(1.12);
+        }
+
+        .wishlist-toggle-btn.active {
+            background-color: var(--maroon);
+            color: #fff;
+            border-color: var(--maroon);
+        }
+
+        /* Custom Range Slider */
+        .custom-range::-webkit-slider-thumb {
+            background: var(--maroon);
+        }
+
+        .custom-range::-moz-range-thumb {
+            background: var(--maroon);
+        }
+
+        /* Footer */
+        .footer-custom {
+            background-color: var(--dark-maroon);
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-link:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="top-bar text-center py-2">
+        <small><i class="bi bi-patch-check-fill text-warning me-1"></i> Silk Mark Certified | Free Insured Shipping Across India | Direct from Kanchipuram Looms</small>
+    </div>
+
+    <!-- Sticky Glassmorphism Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="bi bi-gem text-warning me-2 fs-4"></i>
+                <span class="brand-text">MR.K Royal Silks</span>
+            </a>
+            <button class="navbar-toggler border-warning" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="collections.html">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <button class="btn btn-outline-warning btn-sm position-relative px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#wishlistDrawer">
+                            <i class="bi bi-heart-fill me-1"></i> Wishlist
+                            <span id="wishlistBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero Banner -->
+    <header class="about-hero d-flex align-items-center text-center text-white">
+        <div class="container">
+            <span class="badge bg-warning text-dark text-uppercase px-3 py-2 mb-2 tracking-wide">Handloom Catalog 2026</span>
+            <h1 class="display-4 fw-bold">Royal Silk Collections</h1>
+            <p class="lead mx-auto mt-2" style="max-width: 650px;">Filter by weave, budget, or motif to find your heirloom Kanchipuram pattu saree.</p>
+        </div>
+    </header>
+
+    <!-- Main Catalog Section -->
+    <section class="container my-5">
+        <div class="row g-4">
+            <!-- Left Sidebar Filters -->
+            <aside class="col-lg-3">
+                <div class="card border-0 shadow-sm p-4 rounded-4 bg-light-cream sticky-lg-top" style="top: 90px; z-index: 10;">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold mb-0 text-maroon"><i class="bi bi-sliders me-2"></i>Filters</h5>
+                        <button id="resetFiltersBtn" class="btn btn-link btn-sm text-decoration-none text-danger p-0">Reset All</button>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div class="mb-4">
+                        <label class="form-label small fw-semibold text-uppercase">Search Sarees</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                            <input type="text" id="searchInput" class="form-control border-start-0" placeholder="e.g. Temple, Tissue, Pink...">
+                        </div>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="mb-4">
+                        <label class="form-label small fw-semibold text-uppercase">Weave Category</label>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-sm btn-maroon text-start cat-filter active" data-category="all">All Collections</button>
+                            <button class="btn btn-sm btn-outline-maroon text-start cat-filter" data-category="bridal">Muhurtham Bridal Pattu</button>
+                            <button class="btn btn-sm btn-outline-maroon text-start cat-filter" data-category="korvai">Traditional Korvai</button>
+                            <button class="btn btn-sm btn-outline-maroon text-start cat-filter" data-category="soft">Kanchi Soft Silk</button>
+                            <button class="btn btn-sm btn-outline-maroon text-start cat-filter" data-category="tissue">Pure Gold Tissue</button>
+                        </div>
+                    </div>
+
+                    <!-- Price Range Slider -->
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <label for="priceRange" class="form-label small fw-semibold text-uppercase mb-1">Max Budget</label>
+                            <span class="badge bg-warning text-dark fw-bold" id="priceRangeValue">₹35,000</span>
+                        </div>
+                        <input type="range" class="form-range custom-range" id="priceRange" min="8000" max="35000" step="500" value="35000">
+                        <div class="d-flex justify-content-between small text-muted">
+                            <span>₹8,000</span>
+                            <span>₹35,000</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Product Grid -->
+            <div class="col-lg-9">
+                <!-- Top Toolbar: Count & Sort -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center bg-white p-3 rounded-3 shadow-sm mb-4 border">
+                    <p class="mb-0 small text-muted">Showing <strong id="visibleCount" class="text-maroon">9</strong> handloom sarees</p>
+                    <div class="d-flex align-items-center gap-2">
+                        <label for="sortSelect" class="small text-muted mb-0 text-nowrap">Sort by:</label>
+                        <select id="sortSelect" class="form-select form-select-sm" style="width: 180px;">
+                            <option value="featured">Featured First</option>
+                            <option value="low-high">Price: Low to High</option>
+                            <option value="high-low">Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- No Results Alert -->
+                <div id="noResultsMsg" class="text-center py-5 d-none">
+                    <i class="bi bi-search fs-1 text-muted"></i>
+                    <h5 class="mt-3 fw-bold">No Sarees Match Your Filter</h5>
+                    <p class="text-muted small">Try increasing your max budget or clearing your search keywords.</p>
+                    <button id="clearNoResultBtn" class="btn btn-warning btn-sm px-4">Reset Filters</button>
+                </div>
+
+                <!-- Sarees Grid -->
+                <div class="row g-4" id="collectionsGrid">
+                    <!-- Item 1 -->
+                    <div class="col-md-6 col-xl-4 collection-item" data-id="101" data-category="bridal" data-price="18500" data-name="Royal Crimson Temple Muhurtham Pattu">
+                        <div class="card card-saree h-100 border-0 shadow-sm overflow-hidden">
+                            <div class="saree-img-wrapper position-relative">
+                                <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Royal Crimson Temple Pattu">
+                                <span class="badge bg-danger position-absolute top-0 start-0 m-3">Bestseller</span>
+                                <button class="btn btn-light wishlist-toggle-btn" data-id="101" title="Save to Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                                <button class="btn btn-light btn-sm quick-view-btn"
+                                    data-title="Royal Crimson Temple Muhurtham Pattu"
+                                    data-price="₹18,500"
+                                    data-zari="Pure 24K Gold-Dipped Silver Zari"
+                                    data-desc="Handwoven over 18 days with intricate temple gopuram border and rich grand pallu."
+                                    data-img="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80">
+                                    <i class="bi bi-eye me-1"></i> Quick View
+                                </button>
+                            </div>
+                            <div class="card-body text-center p-4 d-flex flex-column">
+                                <small class="text-uppercase text-gold fw-semibold">Muhurtham Bridal</small>
+                                <h6 class="card-title fw-bold mt-1">Royal Crimson Temple Pattu</h6>
+                                <p class="text-muted small mb-3">Pure gold zari border with Annapakshi motifs.</p>
+                                <div class="mt-auto">
+                                    <h5 class="fw-bold text-maroon mb-3">₹18,500</h5>
+                                    <a href="contact.html" class="btn btn-warning btn-sm w-100 fw-semibold">Enquire Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="col-md-6 col-xl-4 collection-item" data-id="102" data-category="soft" data-price="9200" data-name="Emerald & Gold Kanchi Soft Silk">
+                        <div class="card card-saree h-100 border-0 shadow-sm overflow-hidden">
+                            <div class="saree-img-wrapper position-relative">
+                                <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Emerald Soft Silk">
+                                <span class="badge bg-success position-absolute top-0 start-0 m-3">New</span>
+                                <button class="btn btn-light wishlist-toggle-btn" data-id="102" title="Save to Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                                <button class="btn btn-light btn-sm quick-view-btn"
+                                    data-title="Emerald & Gold Kanchi Soft Silk"
+                                    data-price="₹9,200"
+                                    data-zari="Tested Pure Zari Buttas"
+                                    data-desc="Feather-light 3-ply mulberry silk drape designed for all-day festive comfort."
+                                    data-img="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80">
+                                    <i class="bi bi-eye me-1"></i> Quick View
+                                </button>
+                            </div>
+                            <div class="card-body text-center p-4 d-flex flex-column">
+                                <small class="text-uppercase text-gold fw-semibold">Kanchi Soft Silk</small>
+                                <h6 class="card-title fw-bold mt-1">Emerald & Gold Soft Silk</h6>
+                                <p class="text-muted small mb-3">Lightweight pure silk ideal for festive celebrations.</p>
+                                <div class="mt-auto">
+                                    <h5 class="fw-bold text-maroon mb-3">₹9,200</h5>
+                                    <a href="contact.html" class="btn btn-warning btn-sm w-100 fw-semibold">Enquire Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="col-md-6 col-xl-4 collection-item" data-id="103" data-category="korvai" data-price="14000" data-name="Mustard & Maroon Korvai Pattu">
+                        <div class="card card-saree h-100 border-0 shadow-sm overflow-hidden">
+                            <div class="saree-img-wrapper position-relative">
+                                <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Mustard Korvai Pattu">
+                                <button class="btn btn-light wishlist-toggle-btn" data-id="103" title="Save to Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                                <button class="btn btn-light btn-sm quick-view-btn"
+                                    data-title="Mustard & Maroon Korvai Pattu"
+                                    data-price="₹14,000"
+                                    data-zari="3-Shuttle Interlocked Pure Zari"
+                                    data-desc="Authentic Korvai technique joining rich maroon contrast borders onto a golden mustard body."
+                                    data-img="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=600&q=80">
+                                    <i class="bi bi-eye me-1"></i> Quick View
+                                </button>
+                            </div>
+                            <div class="card-body text-center p-4 d-flex flex-column">
+                                <small class="text-uppercase text-gold fw-semibold">Traditional Korvai</small>
+                                <h6 class="card-title fw-bold mt-1">Mustard & Maroon Korvai Pattu</h6>
+                                <p class="text-muted small mb-3">Contrast border handwoven by master weavers.</p>
+                                <div class="mt-auto">
+                                    <h5 class="fw-bold text-maroon mb-3">₹14,000</h5>
+                                    <a href="contact.html" class="btn btn-warning btn-sm w-100 fw-semibold">Enquire Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="col-md-6 col-xl-4 collection-item" data-id="104" data-category="tissue" data-price="28500" data-name="Antique Gold Bridal Tissue Pattu">
+                        <div class="card card-saree h-100 border-0 shadow-sm overflow-hidden">
+                            <div class="saree-img-wrapper position-relative">
+                                <img src="https://images.unsplash.com/photo-1610030469668-8e4a7c6c1532?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Antique Gold Tissue Pattu">
+                                <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-3">Royal Luxury</span>
+                                <button class="btn btn-light wishlist-toggle-btn" data-id="104" title="Save to Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                                <button class="btn btn-light btn-sm quick-view-btn"
+                                    data-title="Antique Gold Bridal Tissue Pattu"
+                                    data-price="₹28,500"
+                                    data-zari="Full Zari Tissue Weave"
+                                    data-desc="Luminous handwoven gold tissue saree with floral jaal work across the entire drape."
+                                    data-img="https://images.unsplash.com/photo-1610030469668-8e4a7c6c1532?auto=format&fit=crop&w=600&q=80">
+                                    <i class="bi bi-eye me-1"></i> Quick View
+                                </button>
+                            </div>
+                            <div class="card-body text-center p-4 d-flex flex-column">
+                                <small class="text-uppercase text-gold fw-semibold">Pure Gold Tissue</small>
+                                <h6 class="card-title fw-bold mt-1">Antique Gold Tissue Pattu</h6>
+                                <p class="text-muted small mb-3">All-over gold zari tissue weave for grand weddings.</p>
+                                <div class="mt-auto">
+                                    <h5 class="fw-bold text-maroon mb-3">₹28,500</h5>
+                                    <a href="contact.html" class="btn btn-warning btn-sm w-100 fw-semibold">Enquire Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="col-md-6 col-xl-4 collection-item" data-id="105" data-category="korvai" data-price="16200" data-name="Peacock Blue Mayilkan Korvai">
+                        <div class="card card-saree h-100 border-0 shadow-sm overflow-hidden">
+                            <div class="saree-img-wrapper position-relative">
+                                <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Mayilkan Korvai">
+                                <button class="btn btn-light wishlist-toggle-btn" data-id="105" title="Save to Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                                <button class="btn btn-light btn-sm quick-view-btn"
+                                    data-title="Peacock Blue Mayilkan Korvai"
+                                    data-price="₹16,200"
+                                    data-zari="Pure Silver-Gold Zari"
+                                    data-desc="Classic Kanchipuram Mayilkan (peacock eye) border with rudraksha zari detailing."
+                                    data-img="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=600&q=80">
+                                    <i class="bi bi-eye me-1"></i> Quick View
+                                </button>
+                            </div>
+                            <div class="card-body text-center p-4 d-flex flex-column">
+                                <small class="text-uppercase text-gold fw-semibold">Traditional Korvai</small>
+                                <h6 class="card-title fw-bold mt-1">Peacock Blue Mayilkan Korvai</h6>
+                                <p class="text-muted small mb-3">Iconic peacock-eye zari border with contrast pallu.</p>
+                                <div class="mt-auto">
+                                    <h5 class="fw-bold text-maroon mb-3">₹16,200</h5>
+                                    <a href="contact.html" class="btn btn-warning btn-sm w-100 fw-semibold">Enquire Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 6 -->
+                    <div class="col-md-6 col-xl-4 collection-item" data-id="106" data-category="soft" data-price="10800" data-name="Pastel Pink Silver Zari Soft Silk">
+                        <div class="card card-saree h-100 border-0 shadow-sm overflow-hidden">
+                            <div class="saree-img-wrapper position-relative">
+                                <img src="https://images.unsplash.com/photo-1590736969955-71cc94801759?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Pastel Pink Soft Silk">
+                                <button class="btn btn-light wishlist-toggle-btn" data-id="106" title="Save to Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                                <button class="btn btn-light btn-sm quick-view-btn"
+                                    data-title="Pastel Pink Silver Zari Soft Silk"
+                                    data-price="₹10,800"
+                                    data-zari="Pure Silver Zari"
+                                    data-desc="Contemporary pastel rose mulberry silk adorned with delicate silver floral motifs."
+                                    data-img="https://images.unsplash.com/photo-1590736969955-71cc94801759?auto=format&fit=crop&w=600&q=80">
+                                    <i class="bi bi-eye me-1"></i> Quick View
+                                </button>
+                            </div>
+                            <div class="card-body text-center p-4 d-flex flex-column">
+                                <small class="text-uppercase text-gold fw-semibold">Kanchi Soft Silk</small>
+                                <h6 class="card-title fw-bold mt-1">Pastel Pink Silver Zari Silk</h6>
+                                <p class="text-muted small mb-3">Modern pastel shade with pure silver zari border.</p>
+                                <div class="mt-auto">
+                                    <h5 class="fw-bold text-maroon mb-3">₹10,800</h5>
+                                    <a href="contact.html" class="btn btn-warning btn-sm w-100 fw-semibold">Enquire Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 7 -->
+                    <div class="col-md-6 col-xl-4 collection-item" data-id="107" data-category="bridal" data-price="22400" data-name="Arakku Maroon Grand Bridal Pattu">
+                        <div class="card card-saree h-100 border-0 shadow-sm overflow-hidden">
+                            <div class="saree-img-wrapper position-relative">
+                                <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Arakku Maroon Pattu">
+                                <button class="btn btn-light wishlist-toggle-btn" data-id="107" title="Save to Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                                <button class="btn btn-light btn-sm quick-view-btn"
+                                    data-title="Arakku Maroon Grand Bridal Pattu"
+                                    data-price="₹22,400"
+                                    data-zari="Heavy 24K Gold Zari"
+                                    data-desc="Traditional South Indian bridal Arakku shade with Yazhi and temple zari weaving."
+                                    data-img="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80">
+                                    <i class="bi bi-eye me-1"></i> Quick View
+                                </button>
+                            </div>
+                            <div class="card-body text-center p-4 d-flex flex-column">
+                                <small class="text-uppercase text-gold fw-semibold">Muhurtham Bridal</small>
+                                <h6 class="card-title fw-bold mt-1">Arakku Maroon Bridal Pattu</h6>
+                                <p class="text-muted small mb-3">Traditional Arakku shade with heavy Yazhi zari border.</p>
+                                <div class="mt-auto">
+                                    <h5 class="fw-bold text-maroon mb-3">₹22,400</h5>
+                                    <a href="contact.html" class="btn btn-warning btn-sm w-100 fw-semibold">Enquire Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 8 -->
+                    <div class="col-md-6 col-xl-4 collection-item" data-id="108" data-category="soft" data-price="8500" data-name="Lavender & Gold Butta Soft Silk">
+                        <div class="card card-saree h-100 border-0 shadow-sm overflow-hidden">
+                            <div class="saree-img-wrapper position-relative">
+                                <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Lavender Soft Silk">
+                                <button class="btn btn-light wishlist-toggle-btn" data-id="108" title="Save to Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                                <button class="btn btn-light btn-sm quick-view-btn"
+                                    data-title="Lavender & Gold Butta Soft Silk"
+                                    data-price="₹8,500"
+                                    data-zari="Pure Gold Zari Coins"
+                                    data-desc="Soft lilac pure mulberry silk with golden coin buttas all over the body."
+                                    data-img="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80">
+                                    <i class="bi bi-eye me-1"></i> Quick View
+                                </button>
+                            </div>
+                            <div class="card-body text-center p-4 d-flex flex-column">
+                                <small class="text-uppercase text-gold fw-semibold">Kanchi Soft Silk</small>
+                                <h6 class="card-title fw-bold mt-1">Lavender & Gold Butta Silk</h6>
+                                <p class="text-muted small mb-3">Delicate gold coin buttas on soft lilac mulberry silk.</p>
+                                <div class="mt-auto">
+                                    <h5 class="fw-bold text-maroon mb-3">₹8,500</h5>
+                                    <a href="contact.html" class="btn btn-warning btn-sm w-100 fw-semibold">Enquire Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 9 -->
+                    <div class="col-md-6 col-xl-4 collection-item" data-id="109" data-category="tissue" data-price="32000" data-name="Rose Gold Bridal Brocade Tissue">
+                        <div class="card card-saree h-100 border-0 shadow-sm overflow-hidden">
+                            <div class="saree-img-wrapper position-relative">
+                                <img src="https://images.unsplash.com/photo-1610030469668-8e4a7c6c1532?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Rose Gold Tissue">
+                                <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-3">Heirloom</span>
+                                <button class="btn btn-light wishlist-toggle-btn" data-id="109" title="Save to Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                                <button class="btn btn-light btn-sm quick-view-btn"
+                                    data-title="Rose Gold Bridal Brocade Tissue"
+                                    data-price="₹32,000"
+                                    data-zari="Pure Silver-Gold Brocade"
+                                    data-desc="Masterpiece 25-day weave featuring rose-gold zari brocade and grand bridal pallu."
+                                    data-img="https://images.unsplash.com/photo-1610030469668-8e4a7c6c1532?auto=format&fit=crop&w=600&q=80">
+                                    <i class="bi bi-eye me-1"></i> Quick View
+                                </button>
+                            </div>
+                            <div class="card-body text-center p-4 d-flex flex-column">
+                                <small class="text-uppercase text-gold fw-semibold">Pure Gold Tissue</small>
+                                <h6 class="card-title fw-bold mt-1">Rose Gold Brocade Tissue</h6>
+                                <p class="text-muted small mb-3">25-day master weave with intricate rose-gold brocade.</p>
+                                <div class="mt-auto">
+                                    <h5 class="fw-bold text-maroon mb-3">₹32,000</h5>
+                                    <a href="contact.html" class="btn btn-warning btn-sm w-100 fw-semibold">Enquire Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wishlist Offcanvas Drawer -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="wishlistDrawer">
+        <div class="offcanvas-header bg-maroon text-white">
+            <h5 class="offcanvas-title fw-bold"><i class="bi bi-heart-fill text-warning me-2"></i>My Saved Sarees</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="wishlistItemsContainer" class="flex-grow-1">
+                <p class="text-muted text-center my-5">Your wishlist is empty. Tap the heart icon on any saree to save it here!</p>
+            </div>
+            <div class="border-top pt-3 mt-3">
+                <a href="contact.html" class="btn btn-warning w-100 fw-semibold">Request Video Call for Saved Sarees</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal fade" id="sareeQuickModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 overflow-hidden">
+                <div class="row g-0">
+                    <div class="col-md-6">
+                        <img id="modalSareeImg" src="" class="w-100 h-100 object-fit-cover" style="min-height: 350px;" alt="Saree Preview">
+                    </div>
+                    <div class="col-md-6 p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start">
+                                <span class="badge bg-warning text-dark">Silk Mark Certified</span>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <h4 id="modalSareeTitle" class="fw-bold mt-3"></h4>
+                            <h4 id="modalSareePrice" class="text-maroon fw-bold my-2"></h4>
+                            <p id="modalSareeDesc" class="text-muted small mt-3"></p>
+                            <div class="p-2 rounded bg-light-cream small">
+                                <strong>Zari Spec:</strong> <span id="modalSareeZari"></span>
+                            </div>
+                        </div>
+                        <div class="mt-4 d-grid gap-2">
+                            <a href="contact.html" class="btn btn-warning fw-semibold">Enquire / Book Video Call</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-custom pt-5 pb-3 text-white mt-5">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom border-secondary">
+                <div class="col-md-4">
+                    <h5 class="brand-text text-warning mb-3">MR.K Royal Silks</h5>
+                    <p class="small text-light opacity-75">Preserving India's finest handloom heritage since 1994. Every thread tells a story of tradition, purity, and elegance.</p>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="text-uppercase fw-bold mb-3 text-warning">Quick Links</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="index.html" class="footer-link">Home</a></li>
+                        <li class="mb-2"><a href="about.html" class="footer-link">About Us</a></li>
+                        <li class="mb-2"><a href="collections.html" class="footer-link">Bridal Collections</a></li>
+                        <li class="mb-2"><a href="contact.html" class="footer-link">Visit Showroom</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="text-uppercase fw-bold mb-3 text-warning">Contact Us</h6>
+                    <p class="small mb-1"><i class="bi bi-geo-alt-fill text-warning me-2"></i> Gandhi Road, Kanchipuram, Tamil Nadu</p>
+                    <p class="small mb-1"><i class="bi bi-telephone-fill text-warning me-2"></i> +91 98765 43210</p>
+                    <p class="small"><i class="bi bi-envelope-fill text-warning me-2"></i> heritage@mrkroyalsilks.in</p>
+                </div>
+            </div>
+            <div class="text-center pt-3">
+                <p class="small mb-0 opacity-75">&copy; 2026 MR.K Royal Silks. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Embedded jQuery Logic -->
+    <script>
+        $(document).ready(function () {
+            let selectedCategory = 'all';
+            let maxPrice = 35000;
+            let searchQuery = '';
+            let wishlist = JSON.parse(localStorage.getItem('mrk_wishlist')) || [];
+
+            // --- 1. Combined Filtering Logic ---
+            function filterCollections() {
+                let visibleItems = 0;
+
+                $('.collection-item').each(function () {
+                    const itemCat = $(this).data('category');
+                    const itemPrice = parseInt($(this).data('price'));
+                    const itemName = $(this).data('name').toLowerCase();
+
+                    const matchesCategory = (selectedCategory === 'all' || itemCat === selectedCategory);
+                    const matchesPrice = (itemPrice <= maxPrice);
+                    const matchesSearch = (itemName.includes(searchQuery));
+
+                    if (matchesCategory && matchesPrice && matchesSearch) {
+                        $(this).fadeIn(250);
+                        visibleItems++;
+                    } else {
+                        $(this).hide();
+                    }
+                });
+
+                $('#visibleCount').text(visibleItems);
+                $('#noResultsMsg').toggleClass('d-none', visibleItems > 0);
+            }
+
+            // Category Button Click
+            $('.cat-filter').on('click', function () {
+                $('.cat-filter').removeClass('active btn-maroon').addClass('btn-outline-maroon');
+                $(this).addClass('active btn-maroon').removeClass('btn-outline-maroon');
+                selectedCategory = $(this).data('category');
+                filterCollections();
+            });
+
+            // Live Search Input
+            $('#searchInput').on('keyup', function () {
+                searchQuery = $(this).val().toLowerCase().trim();
+                filterCollections();
+            });
+
+            // Price Range Slider
+            $('#priceRange').on('input', function () {
+                maxPrice = parseInt($(this).val());
+                $('#priceRangeValue').text('₹' + maxPrice.toLocaleString('en-IN'));
+                filterCollections();
+            });
+
+            // Price Sorting
+            $('#sortSelect').on('change', function () {
+                const sortType = $(this).val();
+                const $grid = $('#collectionsGrid');
+                const $items = $grid.children('.collection-item').get();
+
+                $items.sort(function (a, b) {
+                    const priceA = parseInt($(a).data('price'));
+                    const priceB = parseInt($(b).data('price'));
+                    const idA = parseInt($(a).data('id'));
+                    const idB = parseInt($(b).data('id'));
+
+                    if (sortType === 'low-high') return priceA - priceB;
+                    if (sortType === 'high-low') return priceB - priceA;
+                    return idA - idB;
+                });
+
+                $.each($items, function (_, item) {
+                    $grid.append(item);
+                });
+            });
+
+            // Reset Filters
+            $('#resetFiltersBtn, #clearNoResultBtn').on('click', function () {
+                selectedCategory = 'all';
+                maxPrice = 35000;
+                searchQuery = '';
+
+                $('#searchInput').val('');
+                $('#priceRange').val(35000);
+                $('#priceRangeValue').text('₹35,000');
+                $('#sortSelect').val('featured').trigger('change');
+                $('.cat-filter').removeClass('active btn-maroon').addClass('btn-outline-maroon');
+                $('.cat-filter[data-category="all"]').addClass('active btn-maroon').removeClass('btn-outline-maroon');
+
+                filterCollections();
+            });
+
+            // --- 2. Wishlist System (localStorage) ---
+            function updateWishlistUI() {
+                $('#wishlistBadge').text(wishlist.length);
+
+                $('.wishlist-toggle-btn').each(function () {
+                    const id = String($(this).data('id'));
+                    const isSaved = wishlist.some(item => item.id === id);
+                    $(this).toggleClass('active', isSaved);
+                    $(this).find('i').attr('class', isSaved ? 'bi bi-heart-fill' : 'bi bi-heart');
+                });
+
+                const $container = $('#wishlistItemsContainer');
+                if (wishlist.length === 0) {
+                    $container.html('<p class="text-muted text-center my-5">Your wishlist is empty. Tap the heart icon on any saree to save it here!</p>');
+                    return;
+                }
+
+                let html = '';
+                wishlist.forEach(item => {
+                    html += `
+                        <div class="d-flex align-items-center gap-3 border-bottom pb-3 mb-3">
+                            <img src="${item.img}" class="rounded-3 object-fit-cover" style="width: 65px; height: 75px;" alt="${item.name}">
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1 fw-bold small">${item.name}</h6>
+                                <span class="text-maroon fw-bold small">${item.price}</span>
+                            </div>
+                            <button class="btn btn-sm btn-outline-danger remove-wishlist-btn" data-id="${item.id}" title="Remove">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+                $container.html(html);
+            }
+
+            // Toggle Wishlist Item
+            $(document).on('click', '.wishlist-toggle-btn', function () {
+                const $card = $(this).closest('.collection-item');
+                const id = String($(this).data('id'));
+                const existingIndex = wishlist.findIndex(item => item.id === id);
+
+                if (existingIndex > -1) {
+                    wishlist.splice(existingIndex, 1);
+                } else {
+                    wishlist.push({
+                        id: id,
+                        name: $card.data('name'),
+                        price: '₹' + parseInt($card.data('price')).toLocaleString('en-IN'),
+                        img: $card.find('img').attr('src')
+                    });
+                }
+
+                localStorage.setItem('mrk_wishlist', JSON.stringify(wishlist));
+                updateWishlistUI();
+            });
+
+            // Remove from Drawer
+            $(document).on('click', '.remove-wishlist-btn', function () {
+                const id = String($(this).data('id'));
+                wishlist = wishlist.filter(item => item.id !== id);
+                localStorage.setItem('mrk_wishlist', JSON.stringify(wishlist));
+                updateWishlistUI();
+            });
+
+            updateWishlistUI();
+
+            // --- 3. Quick View Modal ---
+            $('.quick-view-btn').on('click', function () {
+                $('#modalSareeTitle').text($(this).data('title'));
+                $('#modalSareePrice').text($(this).data('price'));
+                $('#modalSareeZari').text($(this).data('zari'));
+                $('#modalSareeDesc').text($(this).data('desc'));
+                $('#modalSareeImg').attr('src', $(this).data('img'));
+
+                const modal = new bootstrap.Modal(document.getElementById('sareeQuickModal'));
+                modal.show();
+            });
+        });
+    </script>
+</body>
+</html>

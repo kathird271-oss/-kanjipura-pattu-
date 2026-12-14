@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10 Inputs Form Validation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .form-container {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 500px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #444;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+    .radio-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 5px;
+    }
+    .radio-group input {
+      width: auto;
+    }
+    .error-msg {
+      color: red;
+      font-size: 12px;
+      margin-top: 4px;
+      display: none;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <h2>Registration Form</h2>
+  <form id="myForm" onsubmit="return validateForm(event)">
+    
+    <!-- 1. Full Name -->
+    <div class="form-group">
+      <label>1. Full Name</label>
+      <input type="text" id="fullName" placeholder="Enter your full name">
+      <span class="error-msg" id="err-fullName">Please enter your full name</span>
+    </div>
+
+    <!-- 2. Email -->
+    <div class="form-group">
+      <label>2. Email Address</label>
+      <input type="email" id="email" placeholder="Enter your email">
+      <span class="error-msg" id="err-email">Please enter a valid email</span>
+    </div>
+
+    <!-- 3. Phone Number -->
+    <div class="form-group">
+      <label>3. Phone Number</label>
+      <input type="tel" id="phone" placeholder="Enter 10-digit mobile number">
+      <span class="error-msg" id="err-phone">Please enter a valid 10-digit phone number</span>
+    </div>
+
+    <!-- 4. Password -->
+    <div class="form-group">
+      <label>4. Password</label>
+      <input type="password" id="password" placeholder="Enter password (min 6 chars)">
+      <span class="error-msg" id="err-password">Password must be at least 6 characters</span>
+    </div>
+
+    <!-- 5. Confirm Password -->
+    <div class="form-group">
+      <label>5. Confirm Password</label>
+      <input type="password" id="confirmPassword" placeholder="Re-enter password">
+      <span class="error-msg" id="err-confirmPassword">Passwords do not match</span>
+    </div>
+
+    <!-- 6. Age -->
+    <div class="form-group">
+      <label>6. Age</label>
+      <input type="number" id="age" placeholder="Enter your age">
+      <span class="error-msg" id="err-age">Please enter a valid age</span>
+    </div>
+
+    <!-- 7. Date of Birth -->
+    <div class="form-group">
+      <label>7. Date of Birth</label>
+      <input type="date" id="dob">
+      <span class="error-msg" id="err-dob">Please select your date of birth</span>
+    </div>
+
+    <!-- 8. Gender -->
+    <div class="form-group">
+      <label>8. Gender</label>
+      <div class="radio-group">
+        <label><input type="radio" name="gender" value="Male"> Male</label>
+        <label><input type="radio" name="gender" value="Female"> Female</label>
+        <label><input type="radio" name="gender" value="Other"> Other</label>
+      </div>
+      <span class="error-msg" id="err-gender">Please select your gender</span>
+    </div>
+
+    <!-- 9. City -->
+    <div class="form-group">
+      <label>9. City</label>
+      <select id="city">
+        <option value="">-- Select City --</option>
+        <option value="Chennai">Chennai</option>
+        <option value="Coimbatore">Coimbatore</option>
+        <option value="Madurai">Madurai</option>
+        <option value="Trichy">Trichy</option>
+      </select>
+      <span class="error-msg" id="err-city">Please select your city</span>
+    </div>
+
+    <!-- 10. Address -->
+    <div class="form-group">
+      <label>10. Address</label>
+      <textarea id="address" rows="3" placeholder="Enter your full address"></textarea>
+      <span class="error-msg" id="err-address">Please enter your address</span>
+    </div>
+
+    <button type="submit">Submit</button>
+  </form>
+</div>
+
+<script>
+  function validateForm(event) {
+    event.preventDefault(); // Form udane submit aaguvathai thadukkum
+
+    let isValid = true;
+    let emptyFields = [];
+
+    // Ella error messages-aiyum mudhalil hide seivom
+    document.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
+
+    // Values-ai eduthukolvom
+    const fullName = document.getElementById('fullName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    const age = document.getElementById('age').value.trim();
+    const dob = document.getElementById('dob').value;
+    const gender = document.querySelector('input[name="gender"]:checked');
+    const city = document.getElementById('city').value;
+    const address = document.getElementById('address').value.trim();
+
+    // 1. Name Check
+    if (fullName === "") {
+      document.getElementById('err-fullName').style.display = 'block';
+      emptyFields.push("Full Name");
+      isValid = false;
+    }
+
+    // 2. Email Check
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (email === "" || !emailPattern.test(email)) {
+      document.getElementById('err-email').style.display = 'block';
+      emptyFields.push("Email");
+      isValid = false;
+    }
+
+    // 3. Phone Check
+    if (phone === "" || phone.length !== 10 || isNaN(phone)) {
+      document.getElementById('err-phone').style.display = 'block';
+      emptyFields.push("Phone Number");
+      isValid = false;
+    }
+
+    // 4. Password Check
+    if (password.length < 6) {
+      document.getElementById('err-password').style.display = 'block';
+      emptyFields.push("Password");
+      isValid = false;
+    }
+
+    // 5. Confirm Password Check
+    if (confirmPassword === "" || password !== confirmPassword) {
+      document.getElementById('err-confirmPassword').style.display = 'block';
+      emptyFields.push("Confirm Password");
+      isValid = false;
+    }
+
+    // 6. Age Check
+    if (age === "" || age <= 0 || age > 120) {
+      document.getElementById('err-age').style.display = 'block';
+      emptyFields.push("Age");
+      isValid = false;
+    }
+
+    // 7. DOB Check
+    if (dob === "") {
+      document.getElementById('err-dob').style.display = 'block';
+      emptyFields.push("Date of Birth");
+      isValid = false;
+    }
+
+    // 8. Gender Check
+    if (!gender) {
+      document.getElementById('err-gender').style.display = 'block';
+      emptyFields.push("Gender");
+      isValid = false;
+    }
+
+    // 9. City Check
+    if (city === "") {
+      document.getElementById('err-city').style.display = 'block';
+      emptyFields.push("City");
+      isValid = false;
+    }
+
+    // 10. Address Check
+    if (address === "") {
+      document.getElementById('err-address').style.display = 'block';
+      emptyFields.push("Address");
+      isValid = false;
+    }
+
+    // Final Alert Check
+    if (!isValid) {
+      alert("⚠️ Please fill all the required fields properly!\nMissing/Invalid: " + emptyFields.join(", "));
+      return false;
+    }
+
+    alert("✅ Form submitted successfully!");
+    document.getElementById('myForm').reset();
+    return true;
+  }
+</script>
+
+</body>
+</html>
